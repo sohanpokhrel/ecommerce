@@ -56,9 +56,15 @@ class AdminLoginRequest extends FormRequest
 
         if (!empty($admin) && Hash::check($this->password, $admin->password)) {
             Auth::guard('admin')->login($admin, $this->boolean('remember'));
+            RateLimiter::clear($this->throttleKey());
         }
 
-        RateLimiter::clear($this->throttleKey());
+              RateLimiter::hit($this->throttleKey());
+
+            throw ValidationException::withMessages([
+                'username' => trans('auth.failed'),
+            ]);
+
     }
 
     /**

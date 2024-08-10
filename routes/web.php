@@ -3,6 +3,7 @@
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 
+
 Route::get('/', function () {
     return view('welcome');
 });
@@ -17,5 +18,11 @@ Route::middleware('auth')->group(function () {
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 });
 
-require __DIR__.'/auth.php';
-require __DIR__.'/admin_auth.php';
+Route::middleware('auth:admin', 'admin_role')->group(function () {
+});
+
+Route::middleware('auth:admin')->group(function () {
+});
+
+require __DIR__ . '/auth.php';
+require __DIR__ . '/admin_auth.php';

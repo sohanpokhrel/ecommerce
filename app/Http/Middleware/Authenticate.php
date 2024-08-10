@@ -1,6 +1,6 @@
 <?php
 
-namespace Illuminate\Auth\Middleware;
+namespace App\Http\Middleware;
 
 use Closure;
 use Illuminate\Auth\AuthenticationException;
@@ -59,6 +59,10 @@ class Authenticate implements AuthenticatesRequests
      */
     public function handle($request, Closure $next, ...$guards)
     {
+
+
+
+
         $this->authenticate($request, $guards);
 
         return $next($request);
@@ -114,10 +118,14 @@ class Authenticate implements AuthenticatesRequests
      */
     protected function redirectTo(Request $request)
     {
-        
-        if (static::$redirectToCallback) {
-            return call_user_func(static::$redirectToCallback, $request);
+        if ($request->routeIs('admin.dashboard')) {
+            return route('admin.login');
         }
+
+
+        // if (static::$redirectToCallback) {
+        //     return call_user_func(static::$redirectToCallback, $request);
+        // }
     }
 
     /**

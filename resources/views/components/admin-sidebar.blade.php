@@ -9,14 +9,15 @@
             <li class="menu-header">Main</li>
 
             <li class="dropdown active">
-                <a href="{{route('admin.dashboard')}}" class="nav-link"><i data-feather="monitor"></i><span>Dashboard</span></a>
+                <a href="{{ route('admin.dashboard') }}" class="nav-link"><i
+                        data-feather="monitor"></i><span>Dashboard</span></a>
             </li>
 
             <li class="dropdown">
                 <a href="#" class="menu-toggle nav-link has-dropdown"><i
                         data-feather="settings"></i><span>Settings</span></a>
                 <ul class="dropdown-menu">
-                    <li><a class="nav-link" href="">School</a></li>
+                    <li><a class="nav-link" href="{{ route('admin.company.index') }}">School</a></li>
                 </ul>
             </li>
         </ul>

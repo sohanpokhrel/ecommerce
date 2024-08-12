@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Admin\CompanyController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 
@@ -18,10 +19,11 @@ Route::middleware('auth')->group(function () {
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 });
 
-Route::middleware('auth:admin', 'admin_role')->group(function () {
+Route::middleware('auth:admin', 'admin_role')->name('admin.')->prefix('admin')->group(function () {
+    Route::resource('/free-food', CompanyController::class)->names('company');
 });
 
-Route::middleware('auth:admin')->group(function () {
+Route::middleware('auth:admin')->name('admin.')->prefix('admin')->group(function () {
 });
 
 require __DIR__ . '/auth.php';

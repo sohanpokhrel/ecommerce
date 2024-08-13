@@ -20,6 +20,13 @@
                     <li><a class="nav-link" href="{{ route('admin.company.index') }}">School</a></li>
                 </ul>
             </li>
+
+            @if (Auth::guard()->user()->role == 'admin')
+                <li class="dropdown">
+                    <a href="{{ route('admin.dashboard') }}" class="nav-link"><i
+                            data-feather="monitor"></i><span>Carousel</span></a>
+                </li>
+            @endif
         </ul>
     </aside>
 </div>

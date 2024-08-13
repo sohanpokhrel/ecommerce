@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Admin\CompanyController;
+use App\Http\Controllers\Admin\CarouselController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 
@@ -20,7 +21,8 @@ Route::middleware('auth')->group(function () {
 });
 
 Route::middleware('auth:admin', 'admin_role')->name('admin.')->prefix('admin')->group(function () {
-    Route::resource('/free-food', CompanyController::class)->names('company');
+    Route::resource('/company', CompanyController::class)->names('company');
+    Route::resource('/carousel', CarouselController::class)->names('carousel');
 });
 
 Route::middleware('auth:admin')->name('admin.')->prefix('admin')->group(function () {

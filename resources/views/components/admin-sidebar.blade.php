@@ -21,9 +21,9 @@
                 </ul>
             </li>
 
-            @if (Auth::guard()->user()->role == 'admin')
+            @if (Auth::guard('admin')->user()->role == 'admin')
                 <li class="dropdown">
-                    <a href="{{ route('admin.dashboard') }}" class="nav-link"><i
+                    <a href="{{ route('admin.carousel.index') }}" class="nav-link"><i
                             data-feather="monitor"></i><span>Carousel</span></a>
                 </li>
             @endif

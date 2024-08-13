@@ -64,7 +64,7 @@ class CompanyController extends Controller
         }
         $company->save();
 
-        toast("Your company has been created Successufully!");
+        toast("Your company has been created Successufully!", 'success');
         return redirect()->route('admin.company.create');
     }
 
@@ -122,7 +122,7 @@ class CompanyController extends Controller
         }
         $company->save();
 
-        toast("Changes Saved Successufully!");
+        toast("Changes Saved Successufully!", 'success');
         return redirect()->back();
     }
 

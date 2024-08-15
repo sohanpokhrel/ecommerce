@@ -2,6 +2,7 @@
     <section>
         <div class="section-body">
             <div class="card">
+            @include('sweetalert::alert')
                 <div class="form-group p-3">
                     <div class="card-header d-flex justify-content-between">
                         <h2>Carousels</h2>

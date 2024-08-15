@@ -46,8 +46,8 @@ class CarouselController extends Controller
         }
 
         $carousel->save();
-        toast("Carousel created successfully", "success");
-        return redirect()->route('admin.carousel.create');
+        toast('Carousel created successfully', 'success');
+        return redirect()->route('admin.carousel.index');
 
     }
 
@@ -89,7 +89,7 @@ class CarouselController extends Controller
         }
 
         $carousel->update();
-        toast("Carousel updated successfully", 'success');
+        toast('Carousel updated successfully', 'success');
         return redirect()->route('admin.carousel.index');
     }
 
@@ -100,7 +100,7 @@ class CarouselController extends Controller
     {
         $carousel = Carousels::find($id);
         $carousel->delete();
-        toast("Carousel deleted successfully", 'success');
+        toast('Carousel deleted successfully', 'success');
         return redirect()->route('admin.carousel.index');
     }
 }

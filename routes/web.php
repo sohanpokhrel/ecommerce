@@ -2,13 +2,11 @@
 
 use App\Http\Controllers\Admin\CompanyController;
 use App\Http\Controllers\Admin\CarouselController;
+use App\Http\Controllers\Frontend\PageController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 
 
-Route::get('/', function () {
-    return view('welcome');
-});
 
 Route::get('/dashboard', function () {
     return view('dashboard');
@@ -20,12 +18,21 @@ Route::middleware('auth')->group(function () {
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 });
 
+
+// Frontend routes
+Route::get('/', [PageController::class, 'home'])->name('home');
+
+
+
+// Admin routes
 Route::middleware('auth:admin', 'admin_role')->name('admin.')->prefix('admin')->group(function () {
     Route::resource('/company', CompanyController::class)->names('company');
     Route::resource('/carousel', CarouselController::class)->names('carousel');
 });
 
-Route::middleware('auth:admin')->name('admin.')->prefix('admin')->group(function () {
+
+// Vendor routes
+Route::middleware('auth:admin')->group(function () {
 });
 
 require __DIR__ . '/auth.php';

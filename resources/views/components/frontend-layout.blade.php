@@ -8,6 +8,7 @@
     @vite(['resources/css/app.css','resources/js/app.js'])
 </head>
 <body>
+    @include('sweetalert::alert')
     <header>
         <x-frontend-navbar />
     </header>

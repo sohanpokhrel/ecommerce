@@ -65,7 +65,7 @@ class CompanyController extends Controller
         $company->save();
 
         toast("Your company has been created Successufully!", 'success');
-        return redirect()->route('admin.company.create');
+        return redirect()->route('admin.company.index');
     }
 
     /**
@@ -120,10 +120,10 @@ class CompanyController extends Controller
             $logo->move('images', $logoName);
             $company->logo = 'images/' . $logoName;
         }
-        $company->save();
+        $company->update();
 
         toast("Changes Saved Successufully!", 'success');
-        return redirect()->back();
+        return redirect()->route('admin.company.index');
     }
 
     /**

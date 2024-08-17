@@ -4,7 +4,7 @@
             <div class="card">
                 <div class="form-group p-3">
                     <div class="card-header d-flex justify-content-between">
-                        <h2>School</h2>
+                        <h2>{{$company->name}}</h2>
                         @if (empty($company))
                             <a href="{{ route('admin.company.index') }}" class="btn btn-primary">Create</a>
                         @endif

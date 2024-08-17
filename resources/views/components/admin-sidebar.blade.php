@@ -2,7 +2,7 @@
     <aside id="sidebar-wrapper">
         <div class="sidebar-brand">
             <a href="{{ route('admin.dashboard') }}"> <img alt="image" src="{{asset($company->logo  ?? '/assets/img/logo.png')}}" class="header-logo" />
-                <span class="logo-name">{{ $company->name ?? 'Free-Food' }}</span>
+                <span class="logo-name">{{ Auth::user()->store[0]->name ?? 'Free-' }}</span>
             </a>
         </div>
         <ul class="sidebar-menu">
@@ -25,6 +25,17 @@
                 <li class="dropdown">
                     <a href="{{ route('admin.carousel.index') }}" class="nav-link"><i
                             data-feather="monitor"></i><span>Carousel</span></a>
+                </li>
+                <li class="dropdown">
+                    <a href="{{ route('admin.stores.index') }}" class="nav-link"><i
+                            data-feather="monitor"></i><span>Stores</span></a>
+                </li>
+            @endif
+
+            @if (Auth::guard('admin')->user()->role == 'vendor')
+                <li class="dropdown">
+                    <a href="{{ route('admin.stores.index') }}" class="nav-link"><i
+                            data-feather="monitor"></i><span>Store</span></a>
                 </li>
             @endif
         </ul>

@@ -1,9 +1,16 @@
 <div class="main-sidebar sidebar-style-2">
     <aside id="sidebar-wrapper">
         <div class="sidebar-brand">
-            <a href="{{ route('admin.dashboard') }}"> <img alt="image"
-                    src="{{ asset(Auth::user()->stores[0]->image ?? Auth::user()->stores[0]->name) }}"
-                    class="header-logo" />
+            <a href="{{ route('admin.dashboard') }}">
+                @if (Auth::guard('admin')->user()->role == 'admin')
+                    <img alt="image" src="/assets/img/favicon.ico" class="header-logo" />
+                @elseif (Auth::guard('admin')->user()->role == 'vendor')
+                    @if (!empty(Auth::user()->stores[0]->image))
+                        <img alt="image" src="{{ asset(Auth::user()->stores[0]->image) }}" class="header-logo" />
+                    @else
+                        <h6 class="pt-3 m-auto">{{ Auth::user()->stores[0]->name }}</h6>
+                    @endif
+                @endif
 
             </a>
         </div>
@@ -18,28 +25,36 @@
             <li class="dropdown">
                 <a href="#" class="menu-toggle nav-link has-dropdown"><i
                         data-feather="settings"></i><span>Settings</span></a>
-                <ul class="dropdown-menu">
-                    <li><a class="nav-link" href="{{ route('admin.company.index') }}">School</a></li>
-                </ul>
-            </li>
+                @if (Auth::guard('admin')->user()->role == 'admin')
+                    <ul class="dropdown-menu">
+                        <li><a class="nav-link" href="{{ route('admin.company.index') }}">Company</a></li>
+                    </ul>
+                    <ul class="dropdown-menu">
+                        <li class="dropdown">
+                            <a href="{{ route('admin.stores.index') }}" class="nav-link"><span>Stores</span></a>
+                        </li>
+                    </ul>
+                @endif
+                @if (Auth::guard('admin')->user()->role == 'vendor')
+                    <ul class="dropdown-menu">
+                        <li class="dropdown">
+                            <a href="{{ route('admin.stores.index') }}"
+                                class="nav-link"></i><span>{{ Auth::user()->stores[0]->name }}</span></a>
+                        </li>
+                @endif
+        </ul>
 
+
+        </li>
+        <ul class="sidebar-menu">
             @if (Auth::guard('admin')->user()->role == 'admin')
                 <li class="dropdown">
                     <a href="{{ route('admin.carousel.index') }}" class="nav-link"><i
-                            data-feather="monitor"></i><span>Carousel</span></a>
-                </li>
-                <li class="dropdown">
-                    <a href="{{ route('admin.stores.index') }}" class="nav-link"><i
-                            data-feather="monitor"></i><span>Stores</span></a>
+                            data-feather="loader"></i><span>Carousel</span></a>
                 </li>
             @endif
 
-            @if (Auth::guard('admin')->user()->role == 'vendor')
-                <li class="dropdown">
-                    <a href="{{ route('admin.stores.index') }}" class="nav-link"><i
-                            data-feather="monitor"></i><span>Store</span></a>
-                </li>
-            @endif
+
         </ul>
     </aside>
 </div>

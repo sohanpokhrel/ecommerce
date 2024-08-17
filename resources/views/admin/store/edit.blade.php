@@ -76,6 +76,14 @@
                                     <span class="text-danger">{{ $message }}</span>
                                 @enderror
                             </div>
+
+                            <div class="form-group col-md-6 col-6">
+                                <label for="image">Logo<span class="text-danger">*</span></label>
+                                <input id="image" name="image" type="file" class="w-full rounded">
+                                @error('image')
+                                    <div class="text-danger">{{ $message }}</div>
+                                @enderror
+                            </div>  
                         </div>
                         <button class="btn btn-primary">Update</button>
                     </form>

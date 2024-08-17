@@ -1,8 +1,10 @@
 <div class="main-sidebar sidebar-style-2">
     <aside id="sidebar-wrapper">
         <div class="sidebar-brand">
-            <a href="{{ route('admin.dashboard') }}"> <img alt="image" src="{{asset($company->logo  ?? '/assets/img/logo.png')}}" class="header-logo" />
-                <span class="logo-name">{{ Auth::user()->store[0]->name ?? 'Free-' }}</span>
+            <a href="{{ route('admin.dashboard') }}"> <img alt="image"
+                    src="{{ asset(Auth::user()->stores[0]->image ?? Auth::user()->stores[0]->name) }}"
+                    class="header-logo" />
+
             </a>
         </div>
         <ul class="sidebar-menu">

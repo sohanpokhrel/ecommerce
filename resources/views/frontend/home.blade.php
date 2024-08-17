@@ -41,7 +41,9 @@
                         </button>
                     </div>
                     <!-- Modal body -->
-                    <form class="p-4 md:p-5">
+                    <form action="{{ route('vendor_request') }}" method="POST" class="p-4 md:p-5">
+                        @csrf
+                        @method('POST')
                         <div class="grid gap-4 mb-4 grid-cols-2">
                             <div class="col-span-2">
                                 <label for="vendor_name"
@@ -60,20 +62,36 @@
                                     placeholder="e.g. Floor Digital" required="">
                             </div>
                             <div class="col-span-2 sm:col-span-1">
-                                <label for="email"
+                                <label for="vendor_phone"
+                                    class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Phone<span
+                                        class="text-red-600">*</span></label>
+                                <input type="text" name="vendor_phone" id="vendor_phone"
+                                    class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5 dark:bg-gray-600 dark:border-gray-500 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
+                                    placeholder="e.g. 9844512345" required="">
+                            </div>
+                            <div class="col-span-2 sm:col-span-1">
+                                <label for="vendor_email"
                                     class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Email<span
                                         class="text-red-600">*</span></label>
-                                <input type="email" name="email" id="email"
+                                <input type="email" name="vendor_email" id="vendor_email"
                                     class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5 dark:bg-gray-600 dark:border-gray-500 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
                                     placeholder="e.g. your@gmail.com" required="">
                             </div>
+                            <div class="col-span-2 sm:col-span-1">
+                                <label for="vendor_address"
+                                    class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Store Address<span
+                                        class="text-red-600">*</span></label>
+                                <input type="text" name="vendor_address" id="vendor_address"
+                                    class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5 dark:bg-gray-600 dark:border-gray-500 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
+                                    placeholder="e.g. dharan-1,sunsari" required="">
+                            </div>
                             <div class="col-span-2">
-                                <label for="description"
+                                <label for="store_description"
                                     class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">
                                     Description<span class="text-red-600">*</span></label>
-                                <textarea id="description" rows="4"
+                                <textarea id="store_description" name="store_description" rows="4"
                                     class="block p-2.5 w-full text-sm text-gray-900 bg-gray-50 rounded-lg border border-gray-300 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-600 dark:border-gray-500 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
-                                    placeholder="Write a short description"></textarea>
+                                    placeholder="Write a short store description"></textarea>
                             </div>
                         </div>
                         <button type="submit"

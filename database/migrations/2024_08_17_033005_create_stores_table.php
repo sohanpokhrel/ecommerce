@@ -17,6 +17,7 @@ return new class extends Migration
             $table->string('email');
             $table->string('phone');
             $table->string('address');
+            $table->string('description');
             $table->enum('status',['active','inactive','pending'])->default('pending');
             $table->foreignId('admin_id')->constrained()->cascadeOnDelete();
             $table->timestamps();

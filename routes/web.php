@@ -3,6 +3,7 @@
 use App\Http\Controllers\Admin\CompanyController;
 use App\Http\Controllers\Admin\CarouselController;
 use App\Http\Controllers\Frontend\PageController;
+use App\Http\Controllers\Frontend\VendorRequestController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 
@@ -21,6 +22,7 @@ Route::middleware('auth')->group(function () {
 
 // Frontend routes
 Route::get('/', [PageController::class, 'home'])->name('home');
+Route::post('/vendor_request', [VendorRequestController::class, 'vendor_request'])->name('vendor_request');
 
 
 

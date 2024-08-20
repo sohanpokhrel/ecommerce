@@ -1,5 +1,24 @@
 <x-frontend-layout>
 
+
+
+    {{-- products start --}}
+    <div>
+        <div class="container pt-5">
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+                <div class="h-full bg-[#eaeaea] py-2 px-5">
+                    <h1 class="text-2xl font-bold">{{$product[0]->name}}</h1>
+                </div>
+            </div>
+        </div>
+    </div>
+    {{-- products end --}}
+
+
+
+
+
+
     {{-- Vendor request start --}}
     <div class="container">
         <div class="flex flex-col">

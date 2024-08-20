@@ -41,7 +41,13 @@
                             <a href="{{ route('admin.stores.index') }}"
                                 class="nav-link"></i><span>{{ Auth::user()->stores[0]->name }}</span></a>
                         </li>
-                @endif
+                    </ul>
+            </li>
+            <li class="dropdown">
+                <a href="{{ route('admin.product.index') }}" class="nav-link"><i
+                        data-feather="monitor"></i><span>Products</span></a>
+            </li>
+            @endif
         </ul>
 
 

@@ -3,10 +3,12 @@
 namespace App\Http\Controllers\Frontend;
 
 use App\Http\Controllers\Controller;
+use App\Mail\VendorId;
 use App\Models\Admin;
 use App\Models\Stores;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Mail;
 
 class VendorRequestController extends Controller
 {
@@ -29,7 +31,15 @@ class VendorRequestController extends Controller
         $store->description = $request->store_description;
         $store->save();
 
-        toast('Your request has been submitted successfully. Your password is '.$password, 'success');
+        $data = [
+            'name' => $request->vendor_name,
+            'subject' => 'Your Store',
+            'body' => 'Your vendor id has been created successfully. Your password is '.$password,
+        ];
+
+        Mail::to($request->vendor_email)->send(new VendorId($data));
+
+        toast('Your request has been submitted successfully. Your password will be sent to you via email.', 'success');
         return redirect()->route('home');
     }
 }

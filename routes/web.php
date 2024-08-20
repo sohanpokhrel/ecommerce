@@ -2,11 +2,14 @@
 
 use App\Http\Controllers\Admin\CompanyController;
 use App\Http\Controllers\Admin\CarouselController;
+use App\Http\Controllers\Admin\ProductController;
 use App\Http\Controllers\Admin\StoreController;
 use App\Http\Controllers\Frontend\PageController;
 use App\Http\Controllers\Frontend\VendorRequestController;
+use App\Http\Controllers\MailController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
+
 
 
 
@@ -37,6 +40,7 @@ Route::middleware('auth:admin', 'admin_role')->name('admin.')->prefix('admin')->
 // Vendor routes
 Route::middleware('auth:admin')->name('admin.')->prefix('admin')->group(function () {
     Route::resource('/store', StoreController::class)->names('stores');
+    Route::resource('/product', ProductController::class)->names('product');
 });
 
 require __DIR__ . '/auth.php';

@@ -4,6 +4,7 @@ use App\Http\Controllers\Admin\CompanyController;
 use App\Http\Controllers\Admin\CarouselController;
 use App\Http\Controllers\Admin\ProductController;
 use App\Http\Controllers\Admin\StoreController;
+use App\Http\Controllers\Frontend\CartController;
 use App\Http\Controllers\Frontend\PageController;
 use App\Http\Controllers\Frontend\UserController;
 use App\Http\Controllers\Frontend\VendorRequestController;
@@ -26,6 +27,7 @@ Route::middleware('auth')->group(function () {
 // Frontend routes
 Route::get('/', [PageController::class, 'home'])->name('home');
 Route::post('/vendor_request', [VendorRequestController::class, 'vendor_request'])->name('vendor_request');
+Route::resource('/cart', CartController::class)->names('cart');
 
 
 

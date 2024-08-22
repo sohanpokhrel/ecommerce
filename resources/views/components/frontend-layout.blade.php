@@ -7,6 +7,7 @@
     <title>{{$company->name ?? 'Free Food'}}</title>
     <link rel='shortcut icon' type='image/x-icon' href='{{asset($company->logo ?? '/images/floor.jpg')}}' />
     @vite(['resources/css/app.css','resources/js/app.js'])
+    <link rel="stylesheet" href="/fontawesome/css/all.css">
     <style>
         .container{
             margin: auto;

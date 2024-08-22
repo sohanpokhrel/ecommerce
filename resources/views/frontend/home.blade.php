@@ -5,15 +5,36 @@
     {{-- products start --}}
     <div>
         @foreach ($products as $product)
-        <div class="container mx-auto pt-5">
-            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
-                <div class="grid col-span-1 h-full bg-gray-200 py-4 px-6 rounded-lg shadow-md hover:shadow-lg transition-shadow duration-300">
-                    <h1 class="text-2xl font-bold text-gray-800">{{ $product->name ?? 'Product Name' }}</h1>
-                    <p class="text-lg font-semibold text-gray-600 mt-2">{{ $product->selling_price ?? 'Price' }}</p>
+            <div class="container mx-auto pt-5">
+                <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+                    <div
+                        class="grid col-span-1 h-full bg-gray-200 py-4 px-6 rounded-lg shadow-md hover:shadow-lg transition-shadow duration-300">
+                        <h1 class="text-2xl font-bold text-gray-800">{{ $product->name ?? 'Product Name' }}</h1>
+
+
+                        <div class="flex items-center gap-2">
+                            <div>
+                                @if ($product->discount_percent == 0)
+                                <p class="text-lg font-semibold text-gray-600 mt-2">{{ $product->selling_price ?? 'Price' }}
+                                </p>
+                            @else
+                                <p class="text-lg text-red-600 font-semibold mt-2 line-through">{{ $product->selling_price ?? 'Price' }}
+                                </p>
+                            @endif
+                            </div>
+
+                           <div>
+                            @if (!empty($product->discount_percent))
+                            @php
+                                $discount = $product->selling_price * $product->discount_percent / 100;
+                            @endphp
+                            <p class="text-lg font-semibold text-gray-600 mt-2">Rs {{ $product->selling_price - $discount }}</p>
+                            @endif
+                           </div>
+                        </div>
+                    </div>
                 </div>
             </div>
-        </div>
-
         @endforeach
     </div>
     {{-- products end --}}

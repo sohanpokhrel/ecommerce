@@ -17,7 +17,7 @@
     <link rel="stylesheet" href="/assets/css/components.css">
     <!-- Custom style CSS -->
     <link rel="stylesheet" href="/assets/css/custom.css">
-    @if (count(Auth::user()->stores) > 0)
+    @if (Auth::check() && count(Auth::user()->stores) > 0)
     <link rel='shortcut icon' type='image/x-icon' href='{{asset(Auth::user()->stores[0]->image)}}' />
     @else
     <link rel='shortcut icon' type='image/x-icon' href='/assets/img/favicon.ico' />

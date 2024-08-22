@@ -50,6 +50,11 @@ class RedirectIfAuthenticated
      */
     protected function defaultRedirectUri(): string
     {
+
+        if(Route::has('login')) {
+            return route('dashboard');
+        }
+
         if (Route::has('admin.login')) {
             return route('admin.dashboard');
         }

@@ -4,13 +4,17 @@
 
     {{-- products start --}}
     <div>
-        <div class="container pt-5">
+        @foreach ($products as $product)
+        <div class="container mx-auto pt-5">
             <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
-                <div class="h-full bg-[#eaeaea] py-2 px-5">
-                    <h1 class="text-2xl font-bold">{{$product[0]->name}}</h1>
+                <div class="grid col-span-1 h-full bg-gray-200 py-4 px-6 rounded-lg shadow-md hover:shadow-lg transition-shadow duration-300">
+                    <h1 class="text-2xl font-bold text-gray-800">{{ $product->name ?? 'Product Name' }}</h1>
+                    <p class="text-lg font-semibold text-gray-600 mt-2">{{ $product->selling_price ?? 'Price' }}</p>
                 </div>
             </div>
         </div>
+
+        @endforeach
     </div>
     {{-- products end --}}
 
@@ -98,8 +102,8 @@
                             </div>
                             <div class="col-span-2 sm:col-span-1">
                                 <label for="vendor_address"
-                                    class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Store Address<span
-                                        class="text-red-600">*</span></label>
+                                    class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Store
+                                    Address<span class="text-red-600">*</span></label>
                                 <input type="text" name="vendor_address" id="vendor_address"
                                     class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5 dark:bg-gray-600 dark:border-gray-500 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
                                     placeholder="e.g. dharan-1,sunsari" required="">

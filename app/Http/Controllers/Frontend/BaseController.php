@@ -20,7 +20,7 @@ class BaseController extends Controller
         View::share([
             'company' => $company,
             'stores' => $stores,
-            'product' => $products
+            'products' => $products
         ]);
     }
 }

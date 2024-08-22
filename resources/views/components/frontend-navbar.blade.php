@@ -2,7 +2,7 @@
     <nav class="py-1 bg-primary">
         <div class="flex justify-between items-center container">
             <div>
-                <img width="200" src="{{asset($company->logo ?? '')}}" alt="">
+                <img width="200" src="/images/floor.jpg" alt="">
             </div>
 
             <div class="flex-grow">

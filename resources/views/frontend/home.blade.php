@@ -1,7 +1,4 @@
 <x-frontend-layout>
-
-
-
     {{-- Products --}}
     <section>
         <div class="container">
@@ -85,8 +82,11 @@
                                                     value="{{ $product->id }}" hidden>
 
                                                 <input type="number" name="qty" id="qty" min="1"
-                                                    value="1" max="9">
-                                                <button type="submit" class="primary-btn">
+                                                    value="1" max="99">
+                                                <button type="submit"
+                                                    class="text-center
+                                                    font-semibold m-auto px-6 py-2 rounded border border-[#2bbb2b] mt-5
+                                                    bg-primary text-white hover:bg-[#2bbb2b] hover:text-black">
                                                     Submit
                                                 </button>
                                             </div>

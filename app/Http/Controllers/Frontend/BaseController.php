@@ -3,10 +3,12 @@
 namespace App\Http\Controllers\Frontend;
 
 use App\Http\Controllers\Controller;
+use App\Models\Cart;
 use App\Models\Company;
 use App\Models\Product;
 use App\Models\Stores;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\View;
 
 class BaseController extends Controller
@@ -16,11 +18,13 @@ class BaseController extends Controller
         $company = Company::first();
         $stores = Stores::all();
         $products = Product::all();
+        $carts = Cart::where('user_id', Auth::user()->id)->get();
 
         View::share([
             'company' => $company,
             'stores' => $stores,
-            'products' => $products
+            'products' => $products,
+            'carts' => $carts,
         ]);
     }
 }

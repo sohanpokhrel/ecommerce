@@ -15,8 +15,8 @@
 
             <div class="space-x-2">
                 @if (auth()->check())
-                <a href=""><i class="fa-solid fa-cart-shopping text-white"></i></a>
-                    <a href="{{route('dashboard')}}"><i class="fa-solid fa-user text-white"></i></a>
+                    <a class="text-white" href="{{route('cart.index')}}"><i class="fa-solid fa-cart-shopping"></i>({{ $carts->count() }})</a>
+                    <a href="{{ route('dashboard') }}"><i class="fa-solid fa-user text-white"></i></a>
                 @else
                     <a class="text-main text-md border border-[#2bbb2b] px-2 py-1 rounded-md bg-[#2bbb2b]"
                         href="{{ route('register') }}">SignUp</a>

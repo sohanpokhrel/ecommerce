@@ -14,7 +14,7 @@ class CartController extends BaseController
      */
     public function index()
     {
-        return view('frontend.carts.cart');
+        return view('frontend.carts.index');
     }
 
     /**
@@ -59,7 +59,9 @@ class CartController extends BaseController
      */
     public function edit(string $id)
     {
-        //
+        $cart = Cart::find($id);
+        return view('frontend.carts.edit', compact('cart'));
+
     }
 
     /**
@@ -67,7 +69,21 @@ class CartController extends BaseController
      */
     public function update(Request $request, string $id)
     {
-        //
+        $request->validate([
+            'product_id' => 'required',
+            'price' => 'required',
+            'qty' => 'required',
+        ]);
+
+        $cart = Cart::find($id);
+        $cart->product_id = $request->product_id;
+        $cart->qty = $request->qty;
+        $cart->user_id = Auth::user()->id;
+        $cart->amt = $request->qty * $request->price;
+        $cart->update();
+        toast('Product added to cart successfully', 'success');
+        return redirect()->back();
+
     }
 
     /**

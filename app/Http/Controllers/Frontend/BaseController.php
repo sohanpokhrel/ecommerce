@@ -18,7 +18,11 @@ class BaseController extends Controller
         $company = Company::first();
         $stores = Stores::all();
         $products = Product::all();
-        $carts = Cart::where('user_id', Auth::user()->id)->get();
+
+        $carts = [];
+        if (Auth::check()) {
+            $carts = Cart::where('user_id', Auth::user()->id)->get();
+        }
 
         View::share([
             'company' => $company,

@@ -59,8 +59,6 @@ class CartController extends BaseController
      */
     public function edit(string $id)
     {
-        $cart = Cart::find($id);
-        return view('frontend.carts.edit', compact('cart'));
 
     }
 
@@ -76,12 +74,10 @@ class CartController extends BaseController
         ]);
 
         $cart = Cart::find($id);
-        $cart->product_id = $request->product_id;
         $cart->qty = $request->qty;
-        $cart->user_id = Auth::user()->id;
         $cart->amt = $request->qty * $request->price;
         $cart->update();
-        toast('Product added to cart successfully', 'success');
+        toast('Product updated in cart successfully', 'success');
         return redirect()->back();
 
     }
@@ -91,6 +87,9 @@ class CartController extends BaseController
      */
     public function destroy(string $id)
     {
-        //
+        $cart = Cart::find($id);
+        $cart->delete();
+        toast('Product deleted from cart successfully', 'success');
+        return redirect()->back();
     }
 }

@@ -57,6 +57,18 @@
                                 </div>
                             </div>
 
+                            <div class="row">
+                                <div class="form-group col-md-6 col-6">
+                                    <label for="description">Description<span
+                                            class="text-danger">*</span></label>
+                                    <textarea id="description" name="description" type="number"
+                                        class="form-control">{{old('description')}}</textarea>
+                                    @error('description')
+                                        <span class="text-danger">{{ $message }}</span>
+                                    @enderror
+
+                                </div>
+                            </div>
 
                         </div>
 

@@ -39,7 +39,8 @@ class ProductController extends Controller
             'name' => 'required|string|max:255',
             'image' => 'required|image|max:2048',
             'selling_price' => 'required|numeric',
-            'discount_percent' => 'nullable|numeric',
+            'description' => 'required|min:20',
+            'discount_percent' => 'nullable|numeric|max:100',
 
         ]);
 
@@ -49,6 +50,7 @@ class ProductController extends Controller
         $product->name = $request->name;
         $product->selling_price = $request->selling_price;
         $product->discount_percent = $request->discount_percent;
+        $product->description = $request->description;
         $product->store_id = $store->id;
 
         if ($request->hasFile('image')) {
@@ -91,12 +93,14 @@ class ProductController extends Controller
             'name' => 'required|string|max:255',
             'selling_price' => 'required|numeric',
             'discount_percent' => 'nullable|numeric',
+            'description' => 'required|min:20',
 
         ]);
 
         $product = Product::find($id);
         $product->name = $request->name;
         $product->selling_price = $request->selling_price;
+        $product->description = $request->description;
         $product->discount_percent = $request->discount_percent;
 
         if ($request->hasFile('image')) {

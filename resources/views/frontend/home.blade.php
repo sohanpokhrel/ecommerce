@@ -3,104 +3,102 @@
 
 
     {{-- Products --}}
-    <section class="py-10">
+    <section>
         <div class="container">
-            <h2 class="text-center primary text-2xl font-semibold pb-5">Products</h2>
-            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-5">
+            @if (count($products) > 0)
+                <h1 class="text-center primary text-2xl font-semibold py-10 pb-5">Products</h1>
+            @endif
+            <div class="container mx-auto py-5">
+                <div class="grid grid-cols-1 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-10 gap-4">
+                    @foreach ($products as $product)
+                        @if ($product->store->status == 'active')
+                            <div data-modal-target="cart{{ $product->id }}" data-modal-toggle="cart{{ $product->id }}"
+                                class="grid col-span-2 bg-gray-200 py-4 px-6 rounded-lg shadow-md hover:shadow-xl transition-shadow duration-300">
+                                <img src="{{ asset($product->image) }}" class="w-full" alt="null">
+                                <h1 class="text-2xl font-bold text-gray-800">{{ $product->name ?? 'Product Name' }}
+                                </h1>
 
-                <div>
-                    <div class="container mx-auto py-5">
-                        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
-                            @foreach ($products as $product)
-                                <div data-modal-target="cart{{ $product->id }}"
-                                    data-modal-toggle="cart{{ $product->id }}"
-                                    class="grid col-span-1 h-full bg-gray-200 py-4 px-6 rounded-lg shadow-md hover:shadow-lg transition-shadow duration-300">
-                                    <img src="{{ asset($product->image) }}" class="w-full" alt="null">
-                                    <h1 class="text-2xl font-bold text-gray-800">{{ $product->name ?? 'Product Name' }}
-                                    </h1>
 
+                                <div class="flex items-center gap-2">
+                                    <div>
+                                        @if ($product->discount_percent == 0)
+                                            <p class="text-lg font-semibold text-gray-600 mt-2">
+                                                {{ $product->selling_price ?? 'Price' }}
+                                            </p>
+                                        @else
+                                            <p class="text-lg text-red-600 font-semibold mt-2 line-through">
+                                                {{ $product->selling_price ?? 'Price' }}
+                                            </p>
+                                        @endif
+                                    </div>
 
-                                    <div class="flex items-center gap-2">
-                                        <div>
-                                            @if ($product->discount_percent == 0)
-                                                <p class="text-lg font-semibold text-gray-600 mt-2">
-                                                    {{ $product->selling_price ?? 'Price' }}
-                                                </p>
-                                            @else
-                                                <p class="text-lg text-red-600 font-semibold mt-2 line-through">
-                                                    {{ $product->selling_price ?? 'Price' }}
-                                                </p>
-                                            @endif
-                                        </div>
+                                    <div>
+                                        @if (!empty($product->discount_percent))
+                                            @php
+                                                $discount =
+                                                    ($product->selling_price * $product->discount_percent) / 100;
 
-                                        <div>
-                                            @if (!empty($product->discount_percent))
-                                                @php
-                                                    $discount =
-                                                        ($product->selling_price * $product->discount_percent) / 100;
-
-                                                    $price = $product->selling_price - $discount;
-                                                @endphp
-                                                <p class="text-lg font-semibold text-gray-600 mt-2">
-                                                    Rs.{{ $price }}</p>
-                                            @endif
-                                        </div>
+                                                $price = $product->selling_price - $discount;
+                                            @endphp
+                                            <p class="text-lg font-semibold text-gray-600 mt-2">
+                                                Rs.{{ $price }}</p>
+                                        @endif
                                     </div>
                                 </div>
+                            </div>
 
-                                <!-- Main modal -->
-                                <div id="cart{{ $product->id }}" tabindex="-1" aria-hidden="true"
-                                    class="hidden overflow-y-auto overflow-x-hidden fixed top-0 right-0 left-0 z-50 justify-center items-center w-full md:inset-0 h-[calc(100%-1rem)] max-h-full">
-                                    <div class="relative p-4 w-full max-w-md max-h-full">
-                                        <!-- Modal content -->
-                                        <div class="relative bg-white rounded-lg shadow dark:bg-gray-700">
-                                            <!-- Modal header -->
-                                            <div
-                                                class="flex items-center justify-between p-4 md:p-5 border-b rounded-t dark:border-gray-600">
-                                                <h3 class="text-lg font-semibold primary">
-                                                    Add to cart
-                                                </h3>
-                                                <button type="button"
-                                                    class="text-gray-400 bg-transparent hover:bg-gray-200 hover:text-gray-900 rounded-lg text-sm w-8 h-8 ms-auto inline-flex justify-center items-center dark:hover:bg-gray-600 dark:hover:text-white"
-                                                    data-modal-toggle="cart{{ $product->id }}">
-                                                    <svg class="w-3 h-3" aria-hidden="true"
-                                                        xmlns="http://www.w3.org/2000/svg" fill="none"
-                                                        viewBox="0 0 14 14">
-                                                        <path stroke="currentColor" stroke-linecap="round"
-                                                            stroke-linejoin="round" stroke-width="2"
-                                                            d="m1 1 6 6m0 0 6 6M7 7l6-6M7 7l-6 6" />
-                                                    </svg>
-                                                    <span class="sr-only">Close modal</span>
+                            <!-- Main modal -->
+                            <div id="cart{{ $product->id }}" tabindex="-1" aria-hidden="true"
+                                class="hidden overflow-y-auto overflow-x-hidden fixed top-0 right-0 left-0 z-50 justify-center items-center w-full md:inset-0 h-[calc(100%-1rem)] max-h-full">
+                                <div class="relative p-4 w-full max-w-md max-h-full">
+                                    <!-- Modal content -->
+                                    <div class="relative bg-white rounded-lg shadow dark:bg-gray-700">
+                                        <!-- Modal header -->
+                                        <div
+                                            class="flex items-center justify-between p-4 md:p-5 border-b rounded-t dark:border-gray-600">
+                                            <h3 class="text-lg font-semibold primary">
+                                                Add to cart
+                                            </h3>
+                                            <button type="button"
+                                                class="text-gray-400 bg-transparent hover:bg-gray-200 hover:text-gray-900 rounded-lg text-sm w-8 h-8 ms-auto inline-flex justify-center items-center dark:hover:bg-gray-600 dark:hover:text-white"
+                                                data-modal-toggle="cart{{ $product->id }}">
+                                                <svg class="w-3 h-3" aria-hidden="true"
+                                                    xmlns="http://www.w3.org/2000/svg" fill="none"
+                                                    viewBox="0 0 14 14">
+                                                    <path stroke="currentColor" stroke-linecap="round"
+                                                        stroke-linejoin="round" stroke-width="2"
+                                                        d="m1 1 6 6m0 0 6 6M7 7l6-6M7 7l-6 6" />
+                                                </svg>
+                                                <span class="sr-only">Close modal</span>
+                                            </button>
+                                        </div>
+                                        <!-- Modal body -->
+
+
+                                        <form class="p-4 md:p-5" action="{{ route('cart.store') }}" method="POST">
+                                            @csrf
+                                            <div class="space-y-4">
+                                                <input type="text" name="price" id="price"
+                                                    value="{{ $price }}" hidden>
+
+                                                <input type="text" name="product_id" id="product_id"
+                                                    value="{{ $product->id }}" hidden>
+
+                                                <input type="number" name="qty" id="qty" min="1"
+                                                    value="1" max="9">
+                                                <button type="submit" class="primary-btn">
+                                                    Submit
                                                 </button>
                                             </div>
-                                            <!-- Modal body -->
-
-
-                                            <form class="p-4 md:p-5" action="{{ route('cart.store') }}" method="POST">
-                                                @csrf
-                                                <div class="space-y-4">
-                                                    <input type="text" name="price" id="price"
-                                                        value="{{ $price }}" hidden>
-
-                                                    <input type="text" name="product_id" id="product_id"
-                                                        value="{{ $product->id }}" hidden>
-
-                                                    <input type="number" name="qty" id="qty" min="1"
-                                                        value="1" max="9">
-                                                    <button type="submit" class="primary-btn">
-                                                        Submit
-                                                    </button>
-                                                </div>
-                                            </form>
-                                        </div>
+                                        </form>
                                     </div>
                                 </div>
-                            @endforeach
+                            </div>
+                        @endif
+                    @endforeach
 
-                        </div>
-
-                    </div>
                 </div>
+
             </div>
         </div>
     </section>

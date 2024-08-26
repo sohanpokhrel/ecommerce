@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Cart;
 use App\Models\Company;
 use App\Models\Product;
+use App\Models\ShippingAddress;
 use App\Models\Stores;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -18,6 +19,7 @@ class BaseController extends Controller
         $company = Company::first();
         $stores = Stores::all();
         $products = Product::limit(20)->get();
+        $addresses = ShippingAddress::get();
 
         $carts = [];
         if (Auth::check()) {
@@ -29,6 +31,7 @@ class BaseController extends Controller
             'stores' => $stores,
             'products' => $products,
             'carts' => $carts,
+            'addresses' => $addresses,
         ]);
     }
 }

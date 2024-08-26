@@ -7,7 +7,7 @@
             <a href="">Purchase History</a>
         </li>
         <li>
-            <a href="">Saved Address</a>
+            <a href="{{route('address.index')}}">Saved Address</a>
         </li>
         <li>
             <a href="">Change Password</a>

@@ -56,4 +56,14 @@ class User extends Authenticatable
     {
         return $this->hasMany(Cart::class);
     }
+
+    /**
+     * Get all of the shipping_addresses for the User
+     *
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany
+     */
+    public function shipping_addresses(): HasMany
+    {
+        return $this->hasMany(ShippingAddress::class);
+    }
 }

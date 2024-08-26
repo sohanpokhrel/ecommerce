@@ -31,6 +31,10 @@
                             </th>
                             <th scope="col"
                                 class="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">
+                                Discount (Rs.)
+                            </th>
+                            <th scope="col"
+                                class="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">
                                 Amt (Rs.)
                             </th>
                             <th scope="col"
@@ -47,8 +51,11 @@
                             @php
                                 $product = $cart->product;
                                 $rate = $product->selling_price;
+                                $discount = $product->discount_percent;
+                                $discountAmount = $rate * $discount / 100;
+                                $price = $rate - $discountAmount;
                                 $quantity = $cart->qty;
-                                $amount = $rate * $quantity;
+                                $amount = $price * $quantity;
                                 $totalAmount += $amount;
                             @endphp
                             <tr>
@@ -64,13 +71,16 @@
                                     {{ $product->name }}
                                 </td>
                                 <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500 dark:text-gray-400">
-                                    {{ Str::limit($product->description, 30, '...') }}
+                                    {{ Str::limit($product->description, 20 , '...') }}
                                 </td>
                                 <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500 dark:text-gray-400">
                                     {{ $quantity }}
                                 </td>
                                 <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500 dark:text-gray-400">
                                     {{ number_format($rate, 2) }}
+                                </td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500 dark:text-gray-400">
+                                    {{ number_format($discountAmount, 2) }}
                                 </td>
                                 <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500 dark:text-gray-400">
                                     {{ number_format($amount, 2) }}
@@ -160,7 +170,7 @@
                     </div>
                 </div>
                 <div class="mt-6">
-                    <a href=""
+                    <a href="{{route('order')}}"
                         class="block w-full max-w-xs mx-auto py-2 px-4 text-center text-white bg-green-500 hover:bg-green-600 rounded-md shadow-sm transition-colors">
                         Proceed to Checkout
                     </a>

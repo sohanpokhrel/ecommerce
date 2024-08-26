@@ -30,6 +30,7 @@ Route::get('/', [PageController::class, 'home'])->name('home');
 Route::post('/vendor_request', [VendorRequestController::class, 'vendor_request'])->name('vendor_request');
 Route::resource('/cart', CartController::class)->names('cart');
 Route::resource('/address', AddressController::class)->names('address');
+Route::get('/order', [PageController::class, 'order'])->name('order');
 
 
 

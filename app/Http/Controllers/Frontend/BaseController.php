@@ -17,7 +17,7 @@ class BaseController extends Controller
     {
         $company = Company::first();
         $stores = Stores::all();
-        $products = Product::limit(2)->get();
+        $products = Product::limit(20)->get();
 
         $carts = [];
         if (Auth::check()) {

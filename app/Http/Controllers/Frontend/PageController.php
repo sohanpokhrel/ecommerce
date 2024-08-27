@@ -14,9 +14,5 @@ class PageController extends BaseController
         return view('frontend.home');
     }
 
-    public function order()
-    {
-        $carts = Cart::where('user_id', Auth::user()->id)->get();
-        return view('frontend.order', compact('carts'));
-    }
+   
 }

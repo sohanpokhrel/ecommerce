@@ -6,6 +6,7 @@ use App\Http\Controllers\Admin\CarouselController;
 use App\Http\Controllers\Admin\ProductController;
 use App\Http\Controllers\Admin\StoreController;
 use App\Http\Controllers\Frontend\CartController;
+use App\Http\Controllers\Frontend\OrderController;
 use App\Http\Controllers\Frontend\PageController;
 use App\Http\Controllers\Frontend\UserController;
 use App\Http\Controllers\Frontend\VendorRequestController;
@@ -30,7 +31,8 @@ Route::get('/', [PageController::class, 'home'])->name('home');
 Route::post('/vendor_request', [VendorRequestController::class, 'vendor_request'])->name('vendor_request');
 Route::resource('/cart', CartController::class)->names('cart');
 Route::resource('/address', AddressController::class)->names('address');
-Route::get('/order', [PageController::class, 'order'])->name('order');
+Route::resource('/order', OrderController::class)->names('order');
+
 
 
 

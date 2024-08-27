@@ -170,7 +170,7 @@
                     </div>
                 </div>
                 <div class="mt-6">
-                    <a href="{{route('order')}}"
+                    <a href="{{route('order.index')}}"
                         class="block w-full max-w-xs mx-auto py-2 px-4 text-center text-white bg-green-500 hover:bg-green-600 rounded-md shadow-sm transition-colors">
                         Proceed to Checkout
                     </a>

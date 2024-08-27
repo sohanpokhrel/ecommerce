@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Frontend;
 use App\Http\Controllers\Controller;
 use App\Models\Cart;
 use App\Models\Order;
+use App\Models\Product;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
@@ -13,10 +14,13 @@ class OrderController extends BaseController
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(Request $request)
     {
-        //
-        $carts = Cart::where('user_id', Auth::user()->id)->get();
+        $carts = [];
+        foreach ($request->carts as $c) {
+            $cart = Product::find($c);
+            $carts[] = $cart;
+        }
         return view('frontend.order', compact('carts'));
     }
 

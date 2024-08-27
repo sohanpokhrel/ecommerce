@@ -52,7 +52,7 @@
                                 $product = $cart->product;
                                 $rate = $product->selling_price;
                                 $discount = $product->discount_percent;
-                                $discountAmount = $rate * $discount / 100;
+                                $discountAmount = ($rate * $discount) / 100;
                                 $price = $rate - $discountAmount;
                                 $quantity = $cart->qty;
                                 $amount = $price * $quantity;
@@ -71,7 +71,7 @@
                                     {{ $product->name }}
                                 </td>
                                 <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500 dark:text-gray-400">
-                                    {{ Str::limit($product->description, 20 , '...') }}
+                                    {{ Str::limit($product->description, 20, '...') }}
                                 </td>
                                 <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500 dark:text-gray-400">
                                     {{ $quantity }}
@@ -91,11 +91,10 @@
                                         class="text-blue-600 hover:text-blue-900 dark:text-blue-400 dark:hover:text-blue-300">
                                         Edit
                                     </button>
-                                    <form action="{{route('cart.destroy',$cart->id)}}" method="POST">
+                                    <form action="{{ route('cart.destroy', $cart->id) }}" method="POST">
                                         @csrf
                                         @method('DELETE')
-                                        <button
-                                        type="submit"
+                                        <button type="submit"
                                             class="text-blue-600 hover:text-blue-900 dark:text-blue-400 dark:hover:text-blue-300">
                                             <i class="fa-solid fa-trash"></i></button>
                                     </form>
@@ -141,8 +140,8 @@
                                                         <input type="text" name="product_id" id="product_id"
                                                             value="{{ $cart->id }}" hidden>
 
-                                                        <input type="number" name="qty" id="qty" min="1"
-                                                            value="{{$cart->qty}}" max="99">
+                                                        <input type="number" name="qty" id="qty"
+                                                            min="1" value="{{ $cart->qty }}" max="99">
                                                         <button type="submit"
                                                             class="text-center
                                                         font-semibold m-auto px-6 py-2 rounded border border-[#2bbb2b] mt-5
@@ -170,14 +169,75 @@
                     </div>
                 </div>
                 <div class="mt-6">
-                    <a href="{{route('order.index')}}"
-                        class="block w-full max-w-xs mx-auto py-2 px-4 text-center text-white bg-green-500 hover:bg-green-600 rounded-md shadow-sm transition-colors">
-                        Proceed to Checkout
-                    </a>
+                    <div data-modal-target="cart{{ $product->id }}" data-modal-toggle="cart{{ $product->id }}"
+                        class="grid col-span-2 bg-gray-200 py-4 px-6 rounded-lg shadow-md hover:shadow-xl transition-shadow duration-300">
+                        Proceed to check out
+                    </div>
+
+                    <!-- Main modal -->
+                    <div id="cart{{ $product->id }}" tabindex="-1" aria-hidden="true"
+                        class="hidden overflow-y-auto overflow-x-hidden fixed top-0 right-0 left-0 z-50 justify-center items-center w-full md:inset-0 h-[calc(100%-1rem)] max-h-full">
+                        <div class="relative p-4 w-full max-w-md max-h-full">
+                            <!-- Modal content -->
+                            <div class="relative bg-white rounded-lg shadow dark:bg-gray-700">
+                                <!-- Modal header -->
+                                <div
+                                    class="flex items-center justify-between p-4 md:p-5 border-b rounded-t dark:border-gray-600">
+                                    <h3 class="text-lg font-semibold primary">
+                                        Select Items
+                                    </h3>
+                                    <button type="button"
+                                        class="text-gray-400 bg-transparent hover:bg-gray-200 hover:text-gray-900 rounded-lg text-sm w-8 h-8 ms-auto inline-flex justify-center items-center dark:hover:bg-gray-600 dark:hover:text-white"
+                                        data-modal-toggle="cart{{ $product->id }}">
+                                        <svg class="w-3 h-3" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"
+                                            fill="none" viewBox="0 0 14 14">
+                                            <path stroke="currentColor" stroke-linecap="round"
+                                                stroke-linejoin="round" stroke-width="2"
+                                                d="m1 1 6 6m0 0 6 6M7 7l6-6M7 7l-6 6" />
+                                        </svg>
+                                        <span class="sr-only">Close modal</span>
+                                    </button>
+                                </div>
+                                <!-- Modal body -->
+
+
+                               <form action="{{route('order.index')}}" method="get">
+                                    <div>
+                                        <div class="container">
+                                            <div>
+
+                                                    <!-- Select All Button -->
+                                                    <button type="button" id="selectAll">Select All</button>
+                                                    <button type="button" id="deselectAll">Deselect All</button>
+
+                                                    @foreach ($carts as $cart)
+                                                        <div>
+                                                            <input type="checkbox" name="carts[]"
+                                                                id="cart{{ $cart->product->id }}"
+                                                                value="{{ $cart->id }}">
+                                                            <label for="cart{{ $cart->product->id }}">
+                                                                {{ $cart->product->name }}
+                                                            </label>
+                                                        </div>
+                                                    @endforeach
+                                                <!-- Display Count of Selected Items -->
+                                                <p>Selected items: <span id="selectedCount">0</span></p>
+                                            </div>
+
+                                        </div>
+                                    </div>
+                                    <button>Submit</button>
+
+                                    <!-- Include Compiled JavaScript File -->
+                                    <script src="{{ asset('js/order.js') }}"></script>
+
+                                </form>
+                            </div>`
+                        </div>
+                    </div>
                 </div>
             </div>
-        </div>
-    @else
-        <p class="text-center text-gray-500 dark:text-gray-400 py-8">No items in the cart.</p>
+        @else
+            <p class="text-center text-gray-500 dark:text-gray-400 py-8">No items in the cart.</p>
     @endif
 </x-frontend-layout>

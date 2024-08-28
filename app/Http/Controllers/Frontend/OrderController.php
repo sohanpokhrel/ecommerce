@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Cart;
 use App\Models\Order;
 use App\Models\Product;
+use App\Models\ShippingAddress;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
@@ -17,11 +18,12 @@ class OrderController extends BaseController
     public function index(Request $request)
     {
         $carts = [];
+        $addresses = ShippingAddress::where('user_id', Auth::user()->id)->get();
         foreach ($request->carts as $c) {
             $cart = Cart::find($c);
             $carts[] = $cart;
         }
-        return view('frontend.order', compact('carts'));
+        return view('frontend.order', compact('carts', 'addresses'));
     }
 
     /**
@@ -43,8 +45,6 @@ class OrderController extends BaseController
             'payment_type' => 'required',
             'Shipping_address_id' => 'required',
         ]);
-
-        $carts = Cart::where('user_id', Auth::user()->id)->get();
 
         $order = new Order();
         $order->name = $carts->product->name;

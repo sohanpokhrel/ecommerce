@@ -170,7 +170,7 @@
                 </div>
                 <div class="mt-6">
                     <div data-modal-target="cart{{ $product->id }}" data-modal-toggle="cart{{ $product->id }}"
-                        class="grid col-span-2 bg-gray-200 py-4 px-6 rounded-lg shadow-md hover:shadow-xl transition-shadow duration-300">
+                        class="grid col-span-2 text-center font-semibold m-auto px-6 py-2 rounded border border-[#2bbb2b] mt-5 bg-primary text-white hover:bg-[#2bbb2b] hover:text-black">
                         Proceed to check out
                     </div>
 
@@ -201,25 +201,25 @@
                                 <!-- Modal body -->
 
 
-                               <form action="{{route('order.index')}}" method="get">
+                                <form action="{{ route('order.index') }}" method="get">
                                     <div>
                                         <div class="container">
                                             <div>
 
-                                                    <!-- Select All Button -->
-                                                    <button type="button" id="selectAll">Select All</button>
-                                                    <button type="button" id="deselectAll">Deselect All</button>
+                                                <!-- Select All Button -->
+                                                <button type="button" id="selectAll">Select All</button>
+                                                <button type="button" id="deselectAll">Deselect All</button>
 
-                                                    @foreach ($carts as $cart)
-                                                        <div>
-                                                            <input type="checkbox" name="carts[]"
-                                                                id="cart{{ $cart->product->id }}"
-                                                                value="{{ $cart->id }}">
-                                                            <label for="cart{{ $cart->product->id }}">
-                                                                {{ $cart->product->name }}
-                                                            </label>
-                                                        </div>
-                                                    @endforeach
+                                                @foreach ($carts as $cart)
+                                                    <div>
+                                                        <input type="checkbox" name="carts[]"
+                                                            id="cart{{ $cart->product->id }}"
+                                                            value="{{ $cart->id }}">
+                                                        <label for="cart{{ $cart->product->id }}">
+                                                            {{ $cart->product->name }}
+                                                        </label>
+                                                    </div>
+                                                @endforeach
                                                 <!-- Display Count of Selected Items -->
                                                 <p>Selected items: <span id="selectedCount">0</span></p>
                                             </div>

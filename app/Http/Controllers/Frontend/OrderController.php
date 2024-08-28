@@ -18,7 +18,7 @@ class OrderController extends BaseController
     {
         $carts = [];
         foreach ($request->carts as $c) {
-            $cart = Product::find($c);
+            $cart = Cart::find($c);
             $carts[] = $cart;
         }
         return view('frontend.order', compact('carts'));

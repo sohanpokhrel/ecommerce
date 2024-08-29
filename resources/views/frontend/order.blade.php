@@ -13,6 +13,7 @@
             </header>
 
             <!-- Main Content -->
+            @if (count($products) > 0)
             <main class="py-10">
                 <div class="container mx-auto px-4">
                     <div class="max-w-4xl mx-auto bg-white shadow-lg rounded-lg p-6">
@@ -139,6 +140,9 @@
                     </div>
                 </div>
             </main>
+            @else
+                <h1 class="text-2xl font-bold text-gray-800">Your Cart is Empty</h1>
+            @endif
         </div>
     </form>
 </x-frontend-layout>

@@ -64,7 +64,7 @@ class OrderController extends BaseController
         }
 
         toast('Order placed successfully', 'success');
-        return redirect()->back();
+        return redirect()->route('cart.index');
     }
 
     /**

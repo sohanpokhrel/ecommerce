@@ -8,14 +8,18 @@
             </div>
 
             <div class="flex-grow">
-                <input class="w-[60%] ml-16 m-auto" type="text" name="search" id="search">
-                <button
-                    class="hover:text-black font-bold hover:bg-white border py-2 px-4 text-white bg-[#009900]">Compare</button>
+                <form action="{{ route('search') }}" method="get">
+                    <input class="w-[60%] ml-16 m-auto" type="text" name="q" id="search">
+                    <button
+                        class="hover:text-black font-bold hover:bg-white border py-2 px-4 text-white bg-[#009900]">Compare</button>
+
+                </form>
             </div>
 
             <div class="space-x-2">
                 @if (auth()->check())
-                    <a class="text-white" href="{{route('cart.index')}}"><i class="fa-solid fa-cart-shopping"></i>({{ $carts->count() }})</a>
+                    <a class="text-white" href="{{ route('cart.index') }}"><i
+                            class="fa-solid fa-cart-shopping"></i>({{ $carts->count() }})</a>
                     <a href="{{ route('dashboard') }}"><i class="fa-solid fa-user text-white"></i></a>
                 @else
                     <a class="text-main text-md border border-[#2bbb2b] px-2 py-1 rounded-md bg-[#2bbb2b]"

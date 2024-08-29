@@ -20,7 +20,7 @@ class OrderObserver
         $data = [
             'name' => Auth::user()->name,
             'subject' => 'Order Placed',
-            'body' => 'Your request for order' . $order->name . 'has been placed successfully.'
+            'body' => 'Your request for order ' . $order->name . ' has been placed successfully.'
 
         ];
 
@@ -29,10 +29,10 @@ class OrderObserver
             'subject' => 'Order Received',
             'body' => 'You have a request for
             order' . $order->name . 'and have to deliver it
-            to' . $order->shipping_address->title . $order->shipping_address->province
-                . $order->shipping_address->city . $order->shipping_address->ward .
+            to ' . $order->shipping_address->title . ' ' . $order->shipping_address->province . ' '
+                . $order->shipping_address->city . ' ' . $order->shipping_address->ward . ' ' .
                 $order->shipping_address->address_note . ' to user ' .
-                $order->shipping_address->user->name,
+                $order->shipping_address->user->name . '.',
         ];
 
         Mail::to($order->shipping_address->user->email)->send(new OrderMail($data));

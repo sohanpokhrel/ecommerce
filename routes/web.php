@@ -28,6 +28,7 @@ Route::middleware('auth')->group(function () {
 
 // Frontend routes
 Route::get('/', [PageController::class, 'home'])->name('home');
+Route::get('/search', [PageController::class, 'search'])->name('search');
 Route::post('/vendor_request', [VendorRequestController::class, 'vendor_request'])->name('vendor_request');
 Route::resource('/cart', CartController::class)->names('cart');
 Route::resource('/address', AddressController::class)->names('address');

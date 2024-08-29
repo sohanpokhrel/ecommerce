@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Frontend;
 use App\Http\Controllers\Controller;
 use App\Models\Cart;
 use App\Models\Company;
+use App\Models\Order;
 use App\Models\Product;
 use App\Models\ShippingAddress;
 use App\Models\Stores;
@@ -20,6 +21,7 @@ class BaseController extends Controller
         $stores = Stores::all();
         $products = Product::limit(20)->get();
         $addresses = ShippingAddress::get();
+        $orders = Order::get();
 
         $carts = [];
         if (Auth::check()) {
@@ -32,6 +34,7 @@ class BaseController extends Controller
             'products' => $products,
             'carts' => $carts,
             'addresses' => $addresses,
+            'order' => $orders
         ]);
     }
 }

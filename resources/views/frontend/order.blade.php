@@ -27,8 +27,8 @@
 
                                     @foreach ($addresses as $address)
                                         <div class="flex items-center border-b border-gray-200 py-4">
-                                            <input type="radio" id="address{{ $address->id }}" name="Shipping_address_id"
-                                                value="{{ $address->id }}"
+                                            <input type="radio" id="address{{ $address->id }}"
+                                                name="shipping_address_id" value="{{ $address->id }}"
                                                 class="mr-4 text-green-500 focus:ring-green-500">
                                             <label for="address{{ $address->id }}" class="flex-1">
                                                 <div class="text-lg font-semibold text-gray-800">{{ $address->title }}
@@ -39,13 +39,18 @@
                                                     <p class="text-gray-500 text-sm">{{ $address->address_note }}</p>
                                                 </div>
                                             </label>
+                                            @error('Shipping_address_id')
+                                                <div>{{ $message }}</div>
+                                            @enderror
                                         </div>
                                     @endforeach
                                 </div>
                             </div>
-                            @else
-                            <a href="{{ route('address.create') }}" class="text-main text-md border border-[#2bbb2b] px-4 py-2 rounded-md bg-[#2bbb2b]">Create Address</a>
-                            @endif
+                        @else
+                            <a href="{{ route('address.create') }}"
+                                class="text-main text-md border border-[#2bbb2b] px-4 py-2 rounded-md bg-[#2bbb2b]">Create
+                                Address</a>
+                        @endif
                         {{-- address --}}
 
 
@@ -116,12 +121,13 @@
                                             </td>
                                         </tr>
                                     </tbody>
+                                    <input type="text" name="orders[]" value="{{ $cart->id }}" hidden
+                                        id="order{{ $cart->id }}">
                                 @endforeach
                             </table>
                             <h1 class="text-2xl font-bold text-gray-800 pt-3">Grand Total: Rs
                                 {{ number_format($grand_total, 2) }}
                             </h1>
-                            <input type="text" name="" id="">
                         </div>
 
                         <div class="mt-6">

@@ -1,5 +1,5 @@
 <x-frontend-layout>
-    @if (!empty($carts))
+    @if (count($carts) > 0)
         <div class="container mx-auto px-4 py-8">
             <div class="overflow-x-auto">
                 <table class="min-w-full divide-y divide-gray-200 dark:divide-gray-700">
@@ -246,6 +246,6 @@
 
             </div>
         @else
-            <p class="text-center text-gray-500 dark:text-gray-400 py-8">No items in the cart.</p>
+            <p class="text-center text-gray-500 dark:text-gray-400 text-xl py-8">No items in the cart.</p>
     @endif
 </x-frontend-layout>

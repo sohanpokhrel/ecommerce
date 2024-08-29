@@ -36,25 +36,33 @@ class OrderController extends BaseController
      */
     public function store(Request $request)
     {
-        return $request->all();
+        // return $request->all();
         $request->validate([
-            'name' => 'required',
-            'qty' => 'required',
-            'product_id' => 'required',
-            'amt' => 'required',
-            'payment_type' => 'required',
-            'Shipping_address_id' => 'required',
+            'shipping_address_id' => 'required',
         ]);
 
-        $order = new Order();
-        $order->name = $carts->product->name;
-        $order->qty = $request->qty;
-        $order->product_id = $request->product_id;
-        $order->amt = $request->amt;
-        $order->payment_type = $request->payment_type;
-        $order->Shipping_address_id = $request->Shipping_address_id;
-        $order->user_id = Auth::user()->id;
-        $order->save();
+        foreach ($request->orders as $o) {
+            $p = Cart::find($o);
+            $order = new Order();
+
+            $sp = $p->product->selling_price;
+            $dis_per = $p->product->discount_percent;
+            $dis_amt = $sp * $dis_per / 100;
+            $single_amt = $sp - $dis_amt;
+            $amt = $single_amt * $p->qty;
+
+
+            $order->name = $p->product->name;
+            $order->qty = $p->qty;
+            $order->product_id = $p->product->id;
+            $order->amt = $amt;
+            $order->shipping_address_id = $request->shipping_address_id;
+            $order->payment_type = "Cod";
+
+            $order->save();
+            $p->delete();
+        }
+
         toast('Order placed successfully', 'success');
         return redirect()->back();
     }

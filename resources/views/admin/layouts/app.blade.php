@@ -21,7 +21,6 @@
     <link rel='shortcut icon' type='image/x-icon' href='{{asset(Auth::user()->stores[0]->image)}}' />
     @else
     <link rel='shortcut icon' type='image/x-icon' href='/assets/img/favicon.ico' />
-
     @endif
 </head>
 

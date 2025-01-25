@@ -6,9 +6,9 @@
                     <img alt="image" src="/assets/img/favicon.ico" class="header-logo" />
                 @elseif (Auth::guard('admin')->user()->role == 'vendor')
                     @if (!empty(Auth::user()->stores[0]->image))
-                        <img alt="image" src="{{ asset(Auth::user()->stores[0]->image) }}" class="header-logo" />
+                        <img alt="image" src="{{ asset(Auth::user()->stores[0]->image ?? "Null") }}" class="header-logo" />
                     @else
-                        <h6 class="pt-3 m-auto">{{ Auth::user()->stores[0]->name }}</h6>
+                        <h6 class="pt-3 m-auto">{{ Auth::user()->stores[0]->name ?? 'Null' }}</h6>
                     @endif
                 @endif
 
@@ -39,7 +39,7 @@
                     <ul class="dropdown-menu">
                         <li class="dropdown">
                             <a href="{{ route('admin.stores.index') }}"
-                                class="nav-link"></i><span>{{ Auth::user()->stores[0]->name }}</span></a>
+                                class="nav-link"></i><span>{{ Auth::user()->stores[0]->name ?? 'Null' }}</span></a>
                         </li>
                     </ul>
             </li>

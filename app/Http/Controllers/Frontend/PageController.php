@@ -16,10 +16,20 @@ class PageController extends BaseController
     }
 
     public function search(Request $request)
-    {
-        $product = Product::where('name', 'like', '%' . $request->q . '%')->get();
-        return $product;
-    }
+{
+    $request->validate([
+        'q' => 'required|string|min:1|max:255',
+    ]);
+
+    $query = $request->input('q');
+    $products = Product::where('name', 'like', '%' . $query . '%')->paginate(10);
+
+    return view('frontend.search', [
+        'products' => $products,
+        'query' => $query,
+    ]);
+}
+
 
 
 }

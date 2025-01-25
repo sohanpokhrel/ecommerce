@@ -1,12 +1,12 @@
 <x-frontend-layout>
     {{-- Products --}}
     <section>
-        <div class="container">
+        <div class="container px-full">
             @if (count($products) > 0)
                 <h1 class="py-10 pb-5 text-2xl font-semibold text-center primary">Products</h1>
             @endif
             <div class="container py-5 mx-auto">
-                <div class="grid grid-cols-1 gap-4 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-10">
+                <div class="grid grid-cols-1 gap-4 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-8">
                     @foreach ($products as $product)
                         @if ($product->store->status == 'active')
                             <div data-modal-target="cart{{ $product->id }}" data-modal-toggle="cart{{ $product->id }}"

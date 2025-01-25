@@ -1,9 +1,9 @@
 <div>
     <nav class="py-1 bg-primary">
-        <div class="flex justify-between items-center container">
+        <div class="container flex items-center justify-between">
             <div>
                 <a href="{{ route('home') }}">
-                    <img width="200" src="/images/floor.jpg" alt="">
+                    <img width="130" src="{{ asset($company->logo ?? "Null") }}" alt="Company Logo">
                 </a>
             </div>
 
@@ -20,7 +20,7 @@
                 @if (auth()->check())
                     <a class="text-white" href="{{ route('cart.index') }}"><i
                             class="fa-solid fa-cart-shopping"></i>({{ $carts->count() }})</a>
-                    <a href="{{ route('dashboard') }}"><i class="fa-solid fa-user text-white"></i></a>
+                    <a href="{{ route('dashboard') }}"><i class="text-white fa-solid fa-user"></i></a>
                 @else
                     <a class="text-main text-md border border-[#2bbb2b] px-2 py-1 rounded-md bg-[#2bbb2b]"
                         href="{{ route('register') }}">SignUp</a>

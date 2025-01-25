@@ -30,11 +30,10 @@
     <div id="app">
         <div class="main-wrapper main-wrapper-1">
             <div class="navbar-bg"></div>
-            <nav class="navbar navbar-expand-lg main-navbar sticky">
-                <div class="form-inline mr-auto">
-                    <ul class="navbar-nav mr-3">
-                        <li><a href="#" data-toggle="sidebar" class="nav-link nav-link-lg
-									collapse-btn">
+            <nav class="sticky navbar navbar-expand-lg main-navbar">
+                <div class="mr-auto form-inline">
+                    <ul class="mr-3 navbar-nav">
+                        <li><a href="#" data-toggle="sidebar" class="nav-link nav-link-lg collapse-btn">
                                 <i data-feather="align-justify"></i></a></li>
                         <li><a href="#" class="nav-link nav-link-lg fullscreen-btn">
                                 <i data-feather="maximize"></i>
@@ -48,10 +47,9 @@
                                 src="/assets/img/user.png" class="user-img-radious-style"> <span
                                 class="d-sm-none d-lg-inline-block"></span></a>
                         <div class="dropdown-menu dropdown-menu-right pullDown">
-                            <div class="dropdown-title">Hello Sohan Pokhrel</div>
+                            <div class="dropdown-title">Hello {{ Auth::user()->name }}</div>
                             <a href="" class="dropdown-item has-icon"> <i
-                                    class="far
-										fa-user"></i>
+                                    class="far fa-user"></i>
                                 Profile
                             </a> <a href="timeline.html" class="dropdown-item has-icon"> <i class="fas fa-bolt"></i>
                                 Activities
@@ -125,7 +123,7 @@
                             <div class="p-15 border-bottom">
                                 <h6 class="font-medium m-b-10">Color Theme</h6>
                                 <div class="theme-setting-options">
-                                    <ul class="choose-theme list-unstyled mb-0">
+                                    <ul class="mb-0 choose-theme list-unstyled">
                                         <li title="white" class="active">
                                             <div class="white"></div>
                                         </li>
@@ -170,7 +168,7 @@
                                     </label>
                                 </div>
                             </div>
-                            <div class="mt-4 mb-4 p-3 align-center rt-sidebar-last-ele">
+                            <div class="p-3 mt-4 mb-4 align-center rt-sidebar-last-ele">
                                 <a href="#" class="btn btn-icon icon-left btn-primary btn-restore-theme">
                                     <i class="fas fa-undo"></i> Restore Default
                                 </a>

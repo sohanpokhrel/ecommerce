@@ -12,7 +12,18 @@ use Illuminate\Support\Facades\Mail;
 
 class VendorRequestController extends Controller
 {
-    public function vendor_request(Request $request){
+    public function vendor_request(Request $request)
+    {
+
+        $request->validate([
+            'vendor_name' => 'required|string|max:255',
+            'store_name' => 'required|string|max:255',
+            'vendor_phone' => 'required|numeric',
+            'vendor_email' => 'required|email|max:255',
+            'vendor_address' => 'required|string|max:255',
+            'store_description' => 'required|string',
+        ]);
+        
 
         $password = rand(100000, 999999);
         $admin = new Admin();
@@ -34,7 +45,7 @@ class VendorRequestController extends Controller
         $data = [
             'name' => $request->vendor_name,
             'subject' => 'Your Store',
-            'body' => 'Your vendor id has been created successfully. Your password is '.$password,
+            'body' => 'Your vendor id has been created successfully. Your password is ' . $password,
         ];
 
         Mail::to($request->vendor_email)->send(new VendorId($data));

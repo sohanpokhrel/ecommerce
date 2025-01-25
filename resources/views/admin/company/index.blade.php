@@ -2,11 +2,11 @@
     <section>
         <div class="section-body">
             <div class="card">
-                <div class="form-group p-3">
+                <div class="p-3 form-group">
                     <div class="card-header d-flex justify-content-between">
-                        <h2>{{$company->name}}</h2>
+                        <h2>{{$company->name ?? "Null"}}</h2>
                         @if (empty($company))
-                            <a href="{{ route('admin.company.index') }}" class="btn btn-primary">Create</a>
+                            <a href="{{ route('admin.company.create') }}" class="btn btn-primary">Create</a>
                         @endif
                     </div>
                     <table class="table table-striped">

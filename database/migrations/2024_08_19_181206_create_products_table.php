@@ -17,6 +17,7 @@ return new class extends Migration
             $table->string('selling_price');
             $table->string('discount_percent')->nullable();
             $table->string('image');
+            $table->longText('description');
             $table->foreignId('store_id')->constrained()->cascadeOnDelete();
             $table->timestamps();
         });

@@ -17,10 +17,27 @@ class OrderObserver
      */
     public function created(Order $order)
     {
+
+        $orderNames = '';
+
+        if (is_iterable($order)) {
+            if ($order instanceof \Illuminate\Support\Collection) {
+                $orderNames = $order->pluck('name')->join(', ');
+            } else {
+                $orderNames = implode(', ', array_map(function ($item) {
+                    return is_object($item) ? $item->name : $item['name'];
+                }, $order));
+            }
+        } elseif (is_object($order)) {
+            $orderNames = $order->name;
+        } elseif (is_array($order)) {
+            $orderNames = $order['name'];
+        }
+
         $data = [
             'name' => Auth::user()->name,
             'subject' => 'Order Placed',
-            'body' => 'Your request for order ' . $order->name . ' has been placed successfully.'
+            'body' => 'Your request for order ' . $orderNames . ' has been placed successfully.'
 
         ];
 
@@ -28,7 +45,7 @@ class OrderObserver
             'name' => $order->product->store->name,
             'subject' => 'Order Received',
             'body' => 'You have a request for
-            order' . $order->name . 'and have to deliver it
+            order ' . $orderNames . ' and have to deliver it
             to ' . $order->shipping_address->title . ' ' . $order->shipping_address->province . ' '
                 . $order->shipping_address->city . ' ' . $order->shipping_address->ward . ' ' .
                 $order->shipping_address->address_note . ' to user ' .
